@@ -6,8 +6,10 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using SmartInventory.Application.Common.Interfaces;
+using SmartInventory.Domain.Interfaces;
 using SmartInventory.Infrastructure.Identity;
 using SmartInventory.Infrastructure.Persistence;
+using SmartInventory.Infrastructure.Persistence.Repositories;
 
 namespace SmartInventory.Infrastructure;
 
@@ -61,6 +63,7 @@ public static class DependencyInjection
         });
 
         services.AddScoped<ITokenService, TokenService>();
+        services.AddScoped<ICategoryRepository, CategoryRepository>();
 
         return services;
     }

@@ -1,4 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
+using SmartInventory.Application.Interfaces;
+using SmartInventory.Application.Services;
 
 namespace SmartInventory.Application;
 
@@ -8,7 +10,7 @@ public static class DependencyInjection
     {
         services.AddAutoMapper(cfg => cfg.AddMaps(typeof(DependencyInjection).Assembly));
         
-        // Register other application services here
+        services.AddScoped<ICategoryService, CategoryService>();
         
         return services;
     }
