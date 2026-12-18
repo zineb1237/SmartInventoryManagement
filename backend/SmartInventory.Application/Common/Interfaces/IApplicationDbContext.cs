@@ -13,6 +13,8 @@ public interface IApplicationDbContext
     DbSet<Warehouse> Warehouses { get; }
     DbSet<WarehouseStock> WarehouseStocks { get; }
     DbSet<StockMovement> StockMovements { get; }
+    DbSet<PurchaseOrder> PurchaseOrders { get; }
+    DbSet<PurchaseOrderItem> PurchaseOrderItems { get; }
     
     DatabaseFacade Database { get; }
     
