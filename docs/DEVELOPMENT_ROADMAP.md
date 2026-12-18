@@ -7,10 +7,10 @@
 - [x] Initial commit and push to GitHub
 
 ## Phase 1: Backend Foundation
-- [ ] Create .NET Solution and projects (API, Application, Domain, Infrastructure, Tests)
-- [ ] Configure DI, Logging, Swagger, and Exception Handling
-- [ ] Setup Global Error Handling
-- [ ] Verify build
+- [x] Create .NET Solution and projects (API, Application, Domain, Infrastructure, Tests)
+- [x] Configure DI, Logging, Swagger, and Exception Handling
+- [x] Setup Global Error Handling
+- [x] Verify build
 
 ## Phase 2: Database & Domain
 - [ ] Define Domain Entities (Product, Category, Supplier, etc.)
