@@ -3,6 +3,7 @@ using SmartInventory.Application.DTOs.Category;
 using SmartInventory.Application.DTOs.Product;
 using SmartInventory.Application.DTOs.Supplier;
 using SmartInventory.Application.DTOs.Warehouse;
+using SmartInventory.Application.DTOs.Stock;
 using SmartInventory.Domain.Entities;
 
 namespace SmartInventory.Application.Common.Mappings;
@@ -32,5 +33,11 @@ public class MappingProfile : Profile
         CreateMap<WarehouseStock, WarehouseStockDto>()
             .ForMember(dest => dest.ProductName, opt => opt.MapFrom(src => src.Product.Name))
             .ForMember(dest => dest.SKU, opt => opt.MapFrom(src => src.Product.SKU));
+
+        CreateMap<StockMovement, StockMovementDto>()
+            .ForMember(dest => dest.ProductName, opt => opt.MapFrom(src => src.Product.Name))
+            .ForMember(dest => dest.SKU, opt => opt.MapFrom(src => src.Product.SKU))
+            .ForMember(dest => dest.WarehouseName, opt => opt.MapFrom(src => src.Warehouse.Name))
+            .ForMember(dest => dest.ToWarehouseName, opt => opt.MapFrom(src => src.ToWarehouse != null ? src.ToWarehouse.Name : null));
     }
 }
